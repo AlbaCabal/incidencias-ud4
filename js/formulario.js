@@ -1,7 +1,7 @@
 /*
- * formulario.js Â· Registro de incidencias (UD4 Â· 2Âº DAW)
+ * formulario.js · Registro de incidencias (UD4 · 2º DAW)
  * Valida el formulario, muestra los errores junto a cada campo,
- * simula el envÃ­o y avisa a Clarity de los eventos importantes.
+ * simula el envío y avisa a Clarity de los eventos importantes.
  */
 (() => {
   'use strict';
@@ -13,23 +13,23 @@
   }
   form.noValidate = true; // usamos nuestros propios mensajes de error
 
-  // ---------- 1. Mensajes de error: dicen quÃ© pasa y cÃ³mo corregirlo ----------
+  // ---------- 1. Mensajes de error: dicen qué pasa y cómo corregirlo ----------
   const MENSAJES = {
     nombre: { valueMissing: 'Escribe tu nombre y apellidos.' },
     email: {
-      valueMissing: 'Escribe tu correo electrÃ³nico.',
-      typeMismatch: 'El correo no es vÃ¡lido. Ejemplo: nombre@centro.es'
+      valueMissing: 'Escribe tu correo electrónico.',
+      typeMismatch: 'El correo no es válido. Ejemplo: nombre@centro.es'
     },
-    ubicacion: { valueMissing: 'Elige el aula o espacio donde estÃ¡ la averÃ­a.' },
+    ubicacion: { valueMissing: 'Elige el aula o espacio donde está la avería.' },
     tipo: { valueMissing: 'Indica el tipo de incidencia.' },
     prioridad: { valueMissing: 'Indica la prioridad de la incidencia.' },
     fecha: {
-      valueMissing: 'Indica la fecha en que detectaste la averÃ­a.',
+      valueMissing: 'Indica la fecha en que detectaste la avería.',
       rangeOverflow: 'La fecha no puede ser posterior a hoy.'
     },
     descripcion: {
-      valueMissing: 'Describe quÃ© ocurre.',
-      tooShort: 'Explica un poco mÃ¡s: la descripciÃ³n necesita al menos 20 caracteres.'
+      valueMissing: 'Describe qué ocurre.',
+      tooShort: 'Explica un poco más: la descripción necesita al menos 20 caracteres.'
     }
   };
 
@@ -72,7 +72,7 @@
   })();
   if (form.elements.fecha) form.elements.fecha.max = hoyISO;
 
-  // ---------- 5. Contador de caracteres de la descripciÃ³n ----------
+  // ---------- 5. Contador de caracteres de la descripción ----------
   const descripcion = form.elements.descripcion;
   let actualizarContador = () => {};
   if (descripcion) {
@@ -85,14 +85,14 @@
     actualizarContador = () => {
       const n = descripcion.value.trim().length;
       contador.textContent = n < minimo
-        ? `${n} de ${minimo} caracteres mÃ­nimos`
+        ? `${n} de ${minimo} caracteres mínimos`
         : `${n} caracteres`;
     };
     descripcion.addEventListener('input', actualizarContador);
     actualizarContador();
   }
 
-  // ---------- 6. Resumen de errores (arriba) y mensaje de confirmaciÃ³n ----------
+  // ---------- 6. Resumen de errores (arriba) y mensaje de confirmación ----------
   const resumen = document.createElement('div');
   resumen.id = 'resumen-errores';
   resumen.className = 'resumen-errores';
@@ -111,7 +111,7 @@
   aviso.tabIndex = -1;
   aviso.hidden = true;
 
-  // ---------- 7. ValidaciÃ³n de un campo ----------
+  // ---------- 7. Validación de un campo ----------
   const mensajeError = (nombre) => {
     const controles = controlesDe(nombre);
     const primero = controles[0];
@@ -120,7 +120,7 @@
     if (primero.type === 'radio') {
       const obligatorio = controles.some((c) => c.required);
       const marcado = controles.some((c) => c.checked);
-      return obligatorio && !marcado ? (textos.valueMissing || 'Elige una opciÃ³n.') : '';
+      return obligatorio && !marcado ? (textos.valueMissing || 'Elige una opción.') : '';
     }
     if (primero.type === 'checkbox') {
       return primero.required && !primero.checked
@@ -135,10 +135,10 @@
       return textos.tooShort || `Escribe al menos ${primero.minLength} caracteres.`;
     }
     const v = primero.validity;
-    if (v.typeMismatch) return textos.typeMismatch || 'El formato no es vÃ¡lido.';
+    if (v.typeMismatch) return textos.typeMismatch || 'El formato no es válido.';
     if (v.rangeOverflow) return textos.rangeOverflow || 'El valor es demasiado alto.';
     if (v.rangeUnderflow) return textos.rangeUnderflow || 'El valor es demasiado bajo.';
-    if (v.patternMismatch) return textos.patternMismatch || 'El formato no es vÃ¡lido.';
+    if (v.patternMismatch) return textos.patternMismatch || 'El formato no es válido.';
     if (!v.valid) return primero.validationMessage;
     return '';
   };
@@ -176,7 +176,7 @@
     resumen.hidden = true;
   };
 
-  // ---------- 8. ValidaciÃ³n mientras se rellena ----------
+  // ---------- 8. Validación mientras se rellena ----------
   // Al salir de un campo con texto, se comprueba.
   form.addEventListener('focusout', (e) => {
     const el = e.target;
@@ -190,7 +190,7 @@
       validarCampo(el.name);
     }
   });
-  // Si un campo tenÃ­a error, el mensaje desaparece en cuanto se corrige.
+  // Si un campo tenía error, el mensaje desaparece en cuanto se corrige.
   form.addEventListener('input', (e) => {
     const el = e.target;
     if (el.name && el.hasAttribute('aria-invalid')) validarCampo(el.name);
@@ -223,7 +223,7 @@
     resumen.focus();
   };
 
-  // ---------- 10. EnvÃ­o (simulado) ----------
+  // ---------- 10. Envío (simulado) ----------
   let reseteoInterno = false;
 
   form.addEventListener('submit', (e) => {
@@ -246,10 +246,10 @@
       ? ubicacion.options[ubicacion.selectedIndex].text
       : '';
 
-    // AquÃ­ se enviarÃ­an los datos a un servidor. En GitHub Pages solo los mostramos en consola.
+    // Aquí se enviarían los datos a un servidor. En GitHub Pages solo los mostramos en consola.
     console.table(Object.fromEntries(new FormData(form)));
 
-    aviso.textContent = `Incidencia ${codigo} registrada correctamente${lugar ? ` (${lugar})` : ''}. Guarda este cÃ³digo para consultarla.`;
+    aviso.textContent = `Incidencia ${codigo} registrada correctamente${lugar ? ` (${lugar})` : ''}. Guarda este código para consultarla.`;
     aviso.className = 'confirmacion';
     aviso.hidden = false;
     aviso.focus();
@@ -259,7 +259,7 @@
     form.reset();
   });
 
-  // ---------- 11. BotÃ³n Limpiar: pide confirmaciÃ³n si hay datos ----------
+  // ---------- 11. Botón Limpiar: pide confirmación si hay datos ----------
   const hayDatos = () => Array.from(form.elements).some((el) => {
     if (!el.name || BOTONES.includes(el.type)) return false;
     if (el.type === 'radio' || el.type === 'checkbox') return el.checked;
@@ -269,7 +269,7 @@
 
   form.addEventListener('reset', (e) => {
     if (!reseteoInterno) {
-      if (hayDatos() && !window.confirm('Â¿Seguro que quieres borrar todo lo que has escrito?')) {
+      if (hayDatos() && !window.confirm('¿Seguro que quieres borrar todo lo que has escrito?')) {
         e.preventDefault();
         return;
       }
