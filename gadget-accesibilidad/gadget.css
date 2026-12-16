@@ -1,0 +1,387 @@
+/* Gadget de accesibilidad - Practica UD5 DIW */
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("./fuentes/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* --- Interfaz del gadget --- */
+
+#acc-gadget {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #111827;
+}
+
+#acc-gadget * {
+  box-sizing: border-box;
+}
+
+.acc-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 10000;
+  width: 3.5rem;
+  height: 3.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background-color: #0f4c81;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.acc-fab:hover {
+  background-color: #09355c;
+  transform: scale(1.05);
+}
+
+.acc-fab svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+.acc-punto {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  border: 2px solid #111827;
+}
+
+.acc-fab.con-ajustes .acc-punto {
+  display: block;
+}
+
+.acc-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.5rem;
+  z-index: 9999;
+  width: 22.5rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 7rem);
+  background-color: #ffffff;
+  color: #111827;
+  border: 2px solid #1f2937;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.acc-panel[hidden] {
+  display: none;
+}
+
+.acc-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background-color: #0f4c81;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.acc-cabecera h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.acc-cerrar {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0.4rem;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.acc-cerrar:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.acc-cuerpo {
+  padding: 0.9rem 1rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.acc-cuerpo h3 {
+  margin: 0.9rem 0 0.45rem 0;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.acc-cuerpo h3:first-child {
+  margin-top: 0;
+}
+
+.acc-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -0.25rem;
+}
+
+.acc-btn {
+  flex: 1 1 44%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0.25rem;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid #6b7280;
+  border-radius: 0.45rem;
+  background-color: #f3f4f6;
+  color: #111827;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.acc-tamano .acc-btn {
+  flex: 1 1 20%;
+}
+
+.acc-btn:hover {
+  background-color: #e5e7eb;
+  border-color: #111827;
+}
+
+.acc-btn[aria-pressed="true"] {
+  background-color: #0f4c81;
+  border-color: #0f4c81;
+  color: #ffffff;
+}
+
+.acc-pie {
+  padding: 0.7rem 1rem;
+  background-color: #f9fafb;
+  border-top: 1px solid #d1d5db;
+  flex-shrink: 0;
+}
+
+.acc-reset {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid #991b1b;
+  border-radius: 0.45rem;
+  background-color: #ffffff;
+  color: #991b1b;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.acc-reset:hover {
+  background-color: #991b1b;
+  color: #ffffff;
+}
+
+.acc-fab:focus,
+.acc-panel:focus,
+.acc-panel button:focus {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Guia de lectura */
+.acc-guia {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  z-index: 9998;
+  pointer-events: none;
+  background-color: rgba(254, 240, 138, 0.35);
+  border-top: 2px solid #b45309;
+  border-bottom: 2px solid #b45309;
+}
+
+html.acc-guia-activa .acc-guia {
+  display: block;
+}
+
+/* Movil: hoja inferior a ancho completo */
+@media (max-width: 640px) {
+  .acc-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10001;
+    width: 100%;
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: 1rem 1rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-fab,
+  .acc-btn {
+    transition: none;
+  }
+  .acc-fab:hover {
+    transform: none;
+  }
+}
+
+/* --- Ajustes aplicados a la pagina --- */
+
+html.acc-fuente-atkinson body,
+html.acc-fuente-atkinson body * {
+  font-family: "Atkinson Hyperlegible", Verdana, Arial, sans-serif !important;
+}
+
+html.acc-fuente-dyslexic body,
+html.acc-fuente-dyslexic body * {
+  font-family: "OpenDyslexic", Verdana, Arial, sans-serif !important;
+}
+
+/* Modo oscuro */
+html.acc-oscuro body,
+html.acc-oscuro header,
+html.acc-oscuro main,
+html.acc-oscuro footer {
+  background-color: #121212 !important;
+  color: #f3f4f6 !important;
+}
+
+html.acc-oscuro main * {
+  color: #f3f4f6 !important;
+  border-color: #4b5563 !important;
+}
+
+html.acc-oscuro main form,
+html.acc-oscuro main fieldset,
+html.acc-oscuro main section {
+  background-color: #1e1e1e !important;
+}
+
+html.acc-oscuro main input,
+html.acc-oscuro main select,
+html.acc-oscuro main textarea {
+  background-color: #27272a !important;
+  color: #ffffff !important;
+  border: 1px solid #9ca3af !important;
+}
+
+html.acc-oscuro main button,
+html.acc-oscuro main input[type="submit"],
+html.acc-oscuro main input[type="reset"] {
+  background-color: #0f4c81 !important;
+  color: #ffffff !important;
+}
+
+html.acc-oscuro main a {
+  color: #93c5fd !important;
+}
+
+/* Alto contraste */
+html.acc-contraste body,
+html.acc-contraste header,
+html.acc-contraste main,
+html.acc-contraste footer,
+html.acc-contraste main * {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html.acc-contraste main input,
+html.acc-contraste main select,
+html.acc-contraste main textarea {
+  border: 2px solid #ffea00 !important;
+}
+
+html.acc-contraste main button,
+html.acc-contraste main input[type="submit"],
+html.acc-contraste main input[type="reset"] {
+  background-color: #ffea00 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+html.acc-contraste main a,
+html.acc-contraste header a,
+html.acc-contraste footer a {
+  color: #ffea00 !important;
+  text-decoration: underline !important;
+}
+
+html.acc-contraste .acc-panel {
+  border: 3px solid #ffea00;
+}
+
+/* Escala de grises en main (nunca en html ni body para no romper position: fixed) */
+html.acc-grises main,
+html.acc-grises header,
+html.acc-grises footer {
+  filter: grayscale(100%);
+}
+
+/* WCAG 1.4.12: interlineado y espaciado de letras */
+html.acc-interlineado main,
+html.acc-interlineado main * {
+  line-height: 1.8 !important;
+}
+
+html.acc-interlineado main p {
+  margin-bottom: 1.5em !important;
+}
+
+html.acc-espaciado main,
+html.acc-espaciado main * {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+/* Resaltar enlaces */
+html.acc-enlaces main a,
+html.acc-enlaces header a,
+html.acc-enlaces footer a {
+  background-color: #fef08a !important;
+  color: #111827 !important;
+  text-decoration: underline !important;
+  outline: 2px solid #111827 !important;
+}
+
+/* Foco reforzado */
+html.acc-foco *:focus {
+  outline: 4px solid #f59e0b !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px #111827 !important;
+}
+
+/* Detener animaciones */
+html.acc-sin-animaciones *,
+html.acc-sin-animaciones *::before,
+html.acc-sin-animaciones *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
